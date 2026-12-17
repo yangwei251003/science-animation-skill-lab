@@ -13,6 +13,21 @@ details{margin-top:1rem}button,summary{font:inherit;cursor:pointer;color:#a1e7ee
 <video controls playsinline preload="metadata" poster="./media/poster.jpg" src="./media/snowflake.mp4">
 <track src="./media/zh-CN.vtt" kind="captions" srclang="zh-CN" label="中文（含动作音效）">
 </video>
+<section id="snow-study" style="padding:18px 0">
+<button data-mark="5.2">分子排列</button> <button data-mark="23.7">六枝同生</button> <button data-mark="32.4">双路径</button>
+<details><summary>并排观察两条路径</summary>
+<p>原片对照段，拖动同一时间轴观察两侧。左、右两列保留原画面与标注。</p>
+<label>片中时刻 <input aria-label="双路径时刻" type="range" min="32.4" max="43.6" step="0.1" value="32.4"><output>32.4 s</output></label>
+</details></section>
+<script>
+(()=>{
+ const v=document.querySelector('video'),box=document.querySelector('#snow-study'),s=box.querySelector('input')
+ function seek(t){v.pause();v.currentTime=Number(t);box.querySelector('output').textContent=t+' s'}
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{s.value=b.dataset.mark;seek(b.dataset.mark)})
+ s.oninput=()=>seek(s.value)
+ box.querySelector('details').ontoggle=e=>{if(e.target.open)seek(s.value)}
+})()
+</script>
 <details><summary>按画面跳转 · 支持键盘</summary>
 <nav aria-label="片段"><button type="button" data-start="0">0 秒 · 冰晶翻转，露出六个角</button>
 <button type="button" data-start="5.2">5.2 秒 · 俯视晶格，六个方向逐个点亮</button>
