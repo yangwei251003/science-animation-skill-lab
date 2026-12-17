@@ -6,6 +6,13 @@
 
 ![分拣线增加设备前，扫码复核是瓶颈](preview/factory.webp)
 
+## 独立模块与案例
+
+各目录保留自己的源码、使用说明及许可。请在所选子目录中安装依赖、运行或测试，避免混用环境和本地数据。
+
+- [snowflake-hexagon-film](cases/snowflake-hexagon-film/) · [打开在线演示](https://yangwei251003.github.io/science-animation-skill-lab/cases/snowflake-hexagon-film/)　原创雪晶六方对称科普短片，附 WebGL 画面源、独立动作音效、时间码及素材许可。
+
+
 ## 实测观察
 
 | 工具 | 展品 | 实测看点 |

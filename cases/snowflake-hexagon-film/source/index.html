@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>雪花为什么有六个角</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face { font-family: IceSans; src: url("./assets/NotoSansSC-VF.ttf"); font-weight: 100 900; font-display: block; }
+    @font-face { font-family: IceSerif; src: url("./assets/NotoSerifSC-VF.ttf"); font-weight: 200 900; font-display: block; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #030b15; }
+    body { display:grid; place-items:center; color:#eaf8fb; font:16px system-ui,sans-serif }
+    #frame { display:block; width:min(100vw,177.777778vh); height:auto; aspect-ratio:16/9; }
+    body:has(nav) { grid-template-rows:minmax(0,1fr) auto }
+    body:has(nav) #frame { width:auto; max-width:100vw; max-height:100%; min-height:0; }
+    nav { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; padding:1rem; justify-content:center; }
+    button,input,a { font:inherit; cursor:pointer } a { color:#a1e7ee }
+    input { width:min(50vw,32rem) }
+
+  </style>
+</head>
+<body>
+  <canvas id="frame" width="1920" height="1080" aria-label="雪花为什么有六个角"></canvas>
+  <script type="module">
+    const preview = !new URLSearchParams(location.search).has('export');
+    try {
+      await import('./motion.js');
+      if (preview) await import('./preview.js');
+    } catch (error) {
+      if (!preview) throw error;
+      const text = document.createElement('p');
+      text.textContent = '画面源未能加载。请检查 WebGL 与本地静态文件。';
+      const back = document.createElement('a');
+      back.href = '../index.html';
+      back.textContent = '返回成片';
+      text.append(back);
+      document.querySelector('#frame').replaceWith(text);
+      console.error(error);
+    }
+  </script>
+</body>
+</html>
